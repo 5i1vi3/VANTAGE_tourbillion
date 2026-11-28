@@ -1,0 +1,25 @@
+{
+  "project_name": "VANTAGE - TOURBILLON",
+  "version": "1.0.0",
+  "model": "gpt-5-nano",
+  "reasoning_effort": "high",
+  "max_completion_tokens_json": 3000,
+  "max_completion_tokens_prose": 3500,
+  "max_completion_tokens_review": 4500,
+  "data_dir": "data",
+  "output_dir": "output",
+  "state_dir": "output/state",
+  "max_circuits": 5,
+  "initial_stats": {
+    "volts": 20,
+    "noir": 5,
+    "synaptic": 75,
+    "aura": 50
+  },
+  "victory_thresholds": {
+    "schwarzlicht_noir": 25,
+    "schwarzlicht_synaptic": 85,
+    "night_drive_noir": 15,
+    "night_drive_synaptic": 65
+  }
+}
