@@ -1,10 +1,10 @@
 {
   "universe": {
     "title": "VANTAGE - TOURBILLON",
-    "motto": "Acta Non Verba",
+    "motto": "acta non verba",
     "city": "Leuchttiverß",
     "district": "Luminaspires",
-    "headquarters": "Aether-Festung",
+    "headquarters": "Aetherfestung",
     "aesthetic_pillars": [
       "Anodized Pearl-Silver and Frosted-Translucent Alumina architecture",
       "Bugatti Tourbillon 8.3L V16 hybrid horological precision (650+ titanium skeletonized components)",
@@ -32,43 +32,43 @@
   "circuits": [
     {
       "leg": 1,
-      "code": "CIRCUIT 01 // IGNITION",
-      "location": "Aether-Festung — Calibration Terrace",
+      "code": "CIRCUIT 01 . IGNITION",
+      "location": "Aetherfestung - Calibration Terrace",
       "faction": "Concepto-Molsheim Horology Lab",
-      "briefing": "Your bespoke Tourbillon V16 telemetry cluster has just been mounted into Aether-Festung's smart-glass console, but its retrograde escapement is out of phase with your neural bio-feed. Chief Horologist Vesper demands a concrete calibration protocol before authorizing your season pass.",
+      "briefing": "Your bespoke Tourbillon V16 telemetry cluster has just been mounted into Aetherfestung's smart-glass console, but its retrograde escapement is out of phase with your neural bio-feed. Chief Horologist Vesper demands a concrete calibration protocol before authorizing your season pass.",
       "objective": "Synchronize your analog mechanical baseline with your neural telemetry without forcing an unstable overclock."
     },
     {
       "leg": 2,
-      "code": "CIRCUIT 02 // PRESSURE",
-      "location": "Luminaspires — Frosted Alumina Exchange",
+      "code": "CIRCUIT 02 . PRESSURE",
+      "location": "Luminaspires - Frosted Alumina Exchange",
       "faction": "Fortis Sovereign Syndicate",
       "briefing": "A limited 48-hour Drop window has opened on the Fortis Exchange. Rival neuro-architects are flooding the order book with synthetic hype to inflate their Noir valuation while masking decayed execution logs.",
-      "objective": "Execute a verifiable 'Acta Non Verba' proof-of-work move to secure genuine Noir equity without triggering market noise."
+      "objective": "Execute a verifiable 'acta non verba' (deeds, not words)proof-of-work move to secure genuine Noir equity without triggering market noise."
     },
     {
       "leg": 3,
-      "code": "CIRCUIT 03 // APEX",
-      "location": "Leuchttiverß — Quantum Sub-Bass Conduit",
+      "code": "CIRCUIT 03 . APEX",
+      "location": "Leuchttiverß - Quantum Sub-Bass Conduit",
       "faction": "Aether Neuro-Architects",
       "briefing": "Your Liquid Glass Focus Vial shows micro-fractures from cognitive context-switching. To unlock encrypted Codex Memory Fragments, you must route your dopamine-endorphin transmission line cleanly across a 90-degree circuit junction.",
       "objective": "Stabilize Synaptic Efficiency and extract a high-tier Codex insight through focused engineering discipline."
     },
     {
       "leg": 4,
-      "code": "CIRCUIT 04 // REDLINE",
-      "location": "Leuchttiverß — Orbital Mag-Lev Causeway",
+      "code": "CIRCUIT 04 . REDLINE",
+      "location": "Leuchttiverß - Orbital Mag-Lev Causeway",
       "faction": "Concepto-Molsheim Horology Lab",
       "briefing": "High-speed telemetry trial at 380 km/h on the mag-lev causeway. Inserting the Tourbillon Speed Key unlocks 445 km/h aerodynamics, but an unverified firmware patch threatens to desynchronize the front dual electric motors from the V16 crankshaft.",
       "objective": "Balance raw velocity (Volts) with mechanical-neural control to clear the Redline gate cleanly."
     },
     {
       "leg": 5,
-      "code": "CIRCUIT 05 // FINAL LAP",
-      "location": "Aether-Festung — Schwarzlicht Vault",
+      "code": "CIRCUIT 05 . FINAL LAP",
+      "location": "Aetherfestung - Schwarzlicht Vault",
       "faction": "Fortis Sovereign Syndicate",
-      "briefing": "The final audit before the 12-week season closes. The Fortis High Table reviews your entire causal ledger—Volts earned, Noir prestige, Synaptic stability, and Codex mastery—to determine whether you unlock Schwarzlicht clearance or stall in standard Luminaspires orbit.",
-      "objective": "Deliver your decisive closing maneuver proving total mastery of the WATCH_ME / VANTAGE protocol."
+      "briefing": "The final audit before the season closes. The Fortis High Table reviews your entire causal ledger—Volts earned, Noir prestige, Synaptic stability, and Codex mastery—to determine whether you unlock Schwarzlicht clearance or stall in standard Luminaspires orbit.",
+      "objective": "Deliver your decisive closing maneuver proving total mastery of the VANTAGE protocol."
     }
   ],
   "anti_exploit_rules": [

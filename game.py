@@ -234,7 +234,7 @@ class VantageEngine:
         ):
             return (
                 "S-TIER // SCHWARZLICHT SOVEREIGN",
-                "Achieved peak Noir prestige and high-coherence Synaptic Efficiency across all 5 Tourbillon Circuits.",
+                "Achieved peak Noir prestige and high-coherence Synaptic Efficiency across all 5 Circuits.",
             )
         if (
             s["noir"] >= t["night_drive_noir"]
@@ -242,7 +242,7 @@ class VantageEngine:
         ):
             return (
                 "A-TIER // NIGHT DRIVE ARCHITECT",
-                "Cleared all 5 Circuits with verified Acta Non Verba execution and stable Liquid Glass telemetry.",
+                "Cleared all 5 Circuits with verified execution and stable Liquid Glass telemetry.",
             )
         return (
             "B-TIER // LUMINASPIRES INITIATE",
@@ -580,11 +580,11 @@ class VantageEngine:
             )
 
         header = (
-            "========================================================================\n"
-            f"  VANTAGE - TOURBILLON • OFFICIAL SEASON TELEMETRY DOSSIER (SLOT {state['slot']})\n"
+            ".𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖· · ────── ꒰ঌ·✦·໒꒱ ────── · ·.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖\n"
+            f"  VANTAGE - TOURBILLON . OFFICIAL SEASON TELEMETRY DOSSIER (SLOT {state['slot']})\n"
             f"  Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | Model: {self.model} ({self.reasoning_effort})\n"
             f"  Final Clearance: {state['ending_rank']}\n"
-            "========================================================================\n\n"
+            ".𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖· · ────── ꒰ঌ·✦·໒꒱ ────── · ·.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖\n\n"
         )
         review_path = self.get_review_path(state["slot"])
         with open(review_path, "w", encoding="utf-8") as f:
@@ -596,10 +596,9 @@ class VantageEngine:
 
 
 def main() -> None:
-    print("========================================================================")
-    print("  VANTAGE - TOURBILLON • Aetherfestung Neuro-Horological Command OS")
-    print("  Apple Liquid Glass x Bugatti V16 Tourbillon | Acta Non Verba")
-    print("========================================================================")
+    print(".𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖· · ────── ꒰ঌ·✦·໒꒱ ────── · ·.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖")
+    print("  VANTAGE - TOURBILLON . Aetherfestung Neuro-Horological Command OS")
+    print(".𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖· · ────── ꒰ঌ·✦·໒꒱ ────── · ·.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ݁ ˖.𖥔 ˖")
 
     api_key = input("OpenAI API Key: ").strip()
     if not api_key:
