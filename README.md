@@ -5,14 +5,17 @@ A Luxury-Cyberpunk Neuro-Horological Command RPG (`gpt-5-nano` | `openai==0.28.1
 
 ## Setup & Execution (macOS & Windows)
 in the `VANTAGE_tourbillion` project folder:
-[MacOS]
+
+**[MacOS]**
+
 ```bash
 conda activate nlp_lab
 pip install -r requirements.txt
 python3 game.py
 ```
 
-[Windows]
+**[Windows]**
+
 1. **Prerequisites:** Python 3.10 or newer through [Anaconda](https://www.anaconda.com/download) or Miniconda, and an OpenAI API key with access to `gpt-5-nano`.
 2. **Environment:** open **Anaconda Prompt** from the Start menu (not plain `cmd`, which usually cannot find `conda`). Create the environment once, then activate it:
    ```bat
@@ -42,7 +45,9 @@ The game asks for the key every time it starts:
 ```
 OpenAI API Key: 
 ```
-Paste it and press Enter (macOS: `Cmd+V`; Windows: `Ctrl+V` or right-click). The key is held in memory for that session only. It is never written to `config.json`, the save files, the review or the terminal output, so there is nothing to scrub before submitting. Do not paste the key into any file in this folder.
+Paste it ➝ press Enter.
+The key is held in memory for that session only. It is never written to `config.json`, the save files, the review or the terminal output.
+Do not paste the key into any file in this folder.
 
 ### Optional flags
 ```bash
@@ -58,7 +63,7 @@ Player pilots a 5-leg seasonal progression (**Circuits 01 - 05**: *Ignition ➝ 
 - **Volts** (momentum, starts at 20): rises with every decision you commit to, most for a correct call with a clear reason. A correct answer inside the circuit's speed window adds +3. Never drops except for cheating.
 - **Noir** (reputation with the High Table, starts at 5): the main clearance score. Earned only by correct (+3) or half-right (+1) answers, plus +1 when your reason uses the facts on screen.
 - **Aura** (credibility, starts at 50): rises with correct, well-explained answers; falls with wrong answers (-2) and with answers that give no reason.
-- **Synaptic Efficiency** (focus, 0-100%, starts at 75): +3 on a correct answer, -3 on a wrong one, -15 for a cheat attempt; the AI auditor can nudge it by -5 to +3. **At 0% the season ends early.**
+- **Synaptic Efficiency** (focus, 0-100%, starts at 75): +3 on a correct answer, -3 on a wrong one, -15 for a cheat attempt; the AI auditor can nudge it by -5 to +3. *At 0% the season ends early.*
 
 | Clearance | Noir | Aura | Synaptic | Volts |
 |---|---|---|---|---|
@@ -66,7 +71,9 @@ Player pilots a 5-leg seasonal progression (**Circuits 01 - 05**: *Ignition ➝ 
 | **Night Drive** (A-tier) | ≥ 15 | ≥ 50 | ≥ 65 | ≥ 40 |
 | Luminaspires Initiate (B-tier) | finished the season, below Night Drive | | | |
 
-All four must be met at once. The HUD shows the next gap (eg. `NEXT: NOIR +4`). Thresholds live in `config.json` ➝ `victory_thresholds`.
+All four must be met at once.
+The HUD shows the next gap (eg. `NEXT: NOIR +4`).
+Thresholds live in `config.json` ➝ `victory_thresholds`.
 
 Location: Set in **Leuchttiverß** (*Luminaspires* district, *Aetherfestung* command center)
 
@@ -76,13 +83,13 @@ Cast: the **Chief Horologist** (runs Molsheim Lab, your mentor), **Kova** (forme
 
 ## 2. Multi-Task NLP & Self-Digestion Architecture
 
-**How a turn works.** Each circuit shows a short briefing, THE DATA (a few numbers or log lines), one question and four options A-D. When the prompt
+**How a turn works**: Each circuit shows a short briefing, THE DATA (a few numbers or log lines), one question and four options A-D. When the prompt
 
 ```
 [AETHERFESTUNG - DIRECTIVE] >
 ```
 
-appears, it is your turn: **type your answer in natural language**, ideally the option letter first and then why, eg. `C, because cell 4 reads 3.18 V and the rest sit at 3.70`. Anything that is not a command (see §3) is treated as your answer. Python first works out which option you chose and grades it against the answer stored in `data/world_data.json` (correct / half right / wrong / no clear option), so the LLM never decides whether you were right. Then five LLM calls run and print one progress line each:
+appears, it is your turn: *type your answer in natural language*, ideally the option letter first and then why, eg. `C, because cell 4 reads 3.18 V and the rest sit at 3.70`. Anything that is not a command (see §3) is treated as your answer. Python first works out which option you chose and grades it against the answer stored in `data/world_data.json` (correct / half right / wrong / no clear option), so the LLM never decides whether you were right. Then five LLM calls run and print one progress line each:
 
 | # | Task | What you see or do | What the system evaluates | Outcome |
 |---|---|---|---|---|
@@ -98,7 +105,8 @@ After every turn the game prints `RESULT`, the correct answer and **WHY**, the r
 ---
 
 ## 3. Gameplay Manual
-activated with `help` in the game. Commands are typed at the `[AETHERFESTUNG - DIRECTIVE] >` prompt; anything else is your answer.
+activated with `help` in the game.\
+Commands are typed at the `[AETHERFESTUNG - DIRECTIVE] >` prompt; anything else is your answer.
 
 ### Player commands
 | Command | What it does |
@@ -120,7 +128,7 @@ Tips: lead with the letter; quote a number from THE DATA in your reason; each ci
 - `output/review_{slot}.txt`: the end-of-season review.
 - `output/clearance_night_drive_slot{n}.html` / `output/clearance_schwarzlicht_slot{n}.html`: the **unlock screen**, written and opened in your browser automatically when you finish with Night Drive or Schwarzlicht (`--no-browser` skips opening it). Plain HTML, no internet needed; it is also listed at the end of the review.
 
-### Developer / testing commands (God Mode)
+### Developer / testing commands (godmode)
 For testing endings quickly. Any use marks the save, the review and the unlock screen as **GOD MODE**, so a test run can never pass as a real one.
 
 | Command | What it does |
@@ -131,4 +139,6 @@ For testing endings quickly. Any use marks the save, the review and the unlock s
 | `godmode preview <night\|schwarzlicht>` | Build and open that unlock screen now as a PREVIEW, without ending the run. |
 | `godmode end` | End the season now with the current resources and write the review. |
 
-Fastest way to see both unlock screens: `godmode preview night`, then `godmode preview schwarzlicht`. To reach one through the normal ending: `godmode set noir 30`, `godmode set aura 70`, `godmode set synaptic 90`, `godmode set volts 70`, `godmode end`.
+Fastest way to see both unlock screens: `godmode preview night`, then `godmode preview schwarzlicht`.
+
+To reach one through the normal ending: `godmode set noir 30`, `godmode set aura 70`, `godmode set synaptic 90`, `godmode set volts 70`, `godmode end`.
