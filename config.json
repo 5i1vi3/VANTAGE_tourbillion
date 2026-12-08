@@ -3,9 +3,14 @@
   "version": "1.0.0",
   "model": "gpt-5-nano",
   "reasoning_effort": "medium",
-  "max_completion_tokens_json": 2500,
-  "max_completion_tokens_prose": 3500,
-  "max_completion_tokens_review": 5000,
+  "max_completion_tokens_json": 128000,
+  "max_completion_tokens_prose": 128000,
+  "max_completion_tokens_review": 128000,
+  "model_limits": {
+    "context_window": 400000,
+    "max_output": 128000,
+    "max_input": 272000
+  },
   "data_dir": "data",
   "output_dir": "output",
   "state_dir": "output/state",
@@ -19,7 +24,14 @@
   "victory_thresholds": {
     "schwarzlicht_noir": 25,
     "schwarzlicht_synaptic": 85,
+    "schwarzlicht_aura": 65,
+    "schwarzlicht_volts": 60,
     "night_drive_noir": 15,
-    "night_drive_synaptic": 65
-  }
+    "night_drive_synaptic": 65,
+    "night_drive_aura": 50,
+    "night_drive_volts": 40
+  },
+  "offline_output_dir": "output/offline",
+  "offline_state_dir": "output/offline/state",
+  "open_unlock_in_browser": true
 }

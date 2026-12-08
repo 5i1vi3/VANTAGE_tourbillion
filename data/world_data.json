@@ -1,79 +1,385 @@
 {
   "universe": {
     "title": "VANTAGE - TOURBILLON",
-    "motto": "acta non verba",
     "city": "Leuchttiverß",
     "district": "Luminaspires",
     "headquarters": "Aetherfestung",
+    "premise": "Leuchttiverß runs on two things: the cars Molsheim Lab builds and the money the Fortis Syndicate moves. You are the Lab's newest engineer, one season from a seat at the top or a quiet exit. The Tourbillon test car is your season. Someone wants it to fail.",
     "aesthetic_pillars": [
-      "Anodized Pearl-Silver and Frosted-Translucent Alumina architecture",
-      "Bugatti Tourbillon 8.3L V16 hybrid horological precision (650+ titanium skeletonized components)",
-      "Apple Liquid Glass telemetry vials with #BCD2EE Mint-Blue and Champagne-Gold circuitry",
-      "Zero neon-slum grime, zero cheap instant-death loops; failure manifests as Circuit Stall or Audit Penalty"
+      "Quiet, expensive, engineered: the luxury lives in the details, never in the adjectives.",
+      "People speak briefly and mean it.",
+      "Failure is a setback with a cost, never a cheap instant death."
     ]
   },
+  "characters": [
+    {
+      "name": "Chief Horologist",
+      "role": "Runs Molsheim Lab and your season.",
+      "voice": "Few words. Checks everything twice. Praise is rare and earned, and silence is not always disapproval."
+    },
+    {
+      "name": "Kova",
+      "role": "Former Lab engineer, now the public face of the Aether Architects.",
+      "voice": "Charming, quick, always one step from the truth. Treats rules as suggestions."
+    },
+    {
+      "name": "the High Table",
+      "role": "The five-seat board of the Fortis Syndicate. Owns the season and decides your clearance.",
+      "voice": "Speaks as one. Cares about results and about who can be trusted with them."
+    }
+  ],
   "factions": [
     {
-      "name": "Concepto-Molsheim Horology Lab",
-      "domain": "Analog-digital kinetic telemetry and retrograde mechanical calibration",
-      "bias": "Rewards physical precision, disciplined timing, and verifiable proof over empty rhetoric."
+      "name": "Molsheim Lab",
+      "domain": "Builds and tests the Tourbillon cars. Your employer.",
+      "bias": "Rewards answers backed by the data in front of you."
     },
     {
-      "name": "Aether Neuro-Architects",
-      "domain": "Synaptic efficiency, spaced-repetition codex protocols, and Liquid Glass bio-interfaces",
-      "bias": "Rewards deep cognitive synthesis, signal clarity, and low-noise execution."
+      "name": "Aether Architects",
+      "domain": "A rival firm that sells speed and hype. Kova's people.",
+      "bias": "Rewards bold moves, and punishes anyone who takes their word for it."
     },
     {
-      "name": "Fortis Sovereign Syndicate",
-      "domain": "Capital allocation, high-frequency drops, and Luminaspires clearance governance",
-      "bias": "Rewards strategic leverage, credibility, and high-stakes composure."
+      "name": "Fortis Syndicate",
+      "domain": "Runs the Exchange where Noir, the city's currency, is traded. Led by the High Table.",
+      "bias": "Rewards calm decisions under pressure and a clean record."
     }
   ],
   "circuits": [
     {
       "leg": 1,
       "code": "CIRCUIT 01 . IGNITION",
-      "location": "Aetherfestung - Calibration Terrace",
-      "faction": "Concepto-Molsheim Horology Lab",
-      "briefing": "Your bespoke Tourbillon V16 telemetry cluster has just been mounted into Aetherfestung's smart-glass console, but its retrograde escapement is out of phase with your neural bio-feed. Chief Horologist Vesper demands a concrete calibration protocol before authorizing your season pass.",
-      "objective": "Synchronize your analog mechanical baseline with your neural telemetry without forcing an unstable overclock."
+      "location": "Molsheim Lab, test bay 2",
+      "faction": "Molsheim Lab",
+      "briefing": "Your first night at the Lab. The Tourbillon test car waits under the work lights, an hour from its first run. The Chief Horologist hands you a tablet without a greeting. \"The battery log. Something in it is wrong. Find it before we turn the key.\"",
+      "objective": "Find the faulty battery cell before the first run.",
+      "challenge": {
+        "data": [
+          "Cell 1: 3.71 V",
+          "Cell 2: 3.70 V",
+          "Cell 3: 3.72 V",
+          "Cell 4: 3.18 V",
+          "Cell 5: 3.71 V"
+        ],
+        "question": "Which cell do you pull before the run?",
+        "options": {
+          "A": "Cell 2, the lowest of the steady group",
+          "B": "Cell 3, the highest reading",
+          "C": "Cell 4",
+          "D": "None. Every cell is above 3 V, so the pack is fine."
+        },
+        "keywords": {
+          "A": [
+            "cell 2",
+            "second cell"
+          ],
+          "B": [
+            "cell 3",
+            "third cell",
+            "highest"
+          ],
+          "C": [
+            "cell 4",
+            "fourth cell",
+            "3.18"
+          ],
+          "D": [
+            "none",
+            "all fine",
+            "pack is fine",
+            "no cell"
+          ]
+        },
+        "answer": "C",
+        "partial": [],
+        "why": "Healthy cells sit within a few hundredths of a volt of each other. Cell 4 is half a volt down, which means it is failing. Under load a weak cell heats up and drags the whole pack with it.",
+        "tip": "Look for the reading that breaks the pattern, not the one at the edge of a normal range.",
+        "speed_seconds": 60
+      },
+      "panel": {
+        "concept": "Spot the odd one out. Parts that are built the same should read the same. A reading far from its siblings is a fault, even if it looks acceptable on its own.",
+        "steps": [
+          "Find what most readings agree on.",
+          "Find the reading that is far from that group.",
+          "Ask whether the difference is tiny (normal noise) or large (a fault)."
+        ],
+        "example": "Four tyres read 2.4, 2.4, 2.5 and 1.6 bar. The 1.6 tyre is the slow puncture, even though the car still drives."
+      },
+      "lesson": "A battery pack is only as healthy as its weakest cell. Compare cells against each other, not against a generous minimum.",
+      "clue": "The cell you pulled carries a batch number the Lab never ordered.",
+      "present": "the Chief Horologist"
     },
     {
       "leg": 2,
       "code": "CIRCUIT 02 . PRESSURE",
-      "location": "Luminaspires - Frosted Alumina Exchange",
-      "faction": "Fortis Sovereign Syndicate",
-      "briefing": "A limited 48-hour Drop window has opened on the Fortis Exchange. Rival neuro-architects are flooding the order book with synthetic hype to inflate their Noir valuation while masking decayed execution logs.",
-      "objective": "Execute a verifiable 'acta non verba' (deeds, not words)proof-of-work move to secure genuine Noir equity without triggering market noise."
+      "location": "Fortis Exchange, trading floor",
+      "faction": "Fortis Syndicate",
+      "briefing": "Noir is the city's currency, and tonight someone is faking demand for it. The Aether Architects' token has climbed forty percent in an hour. Kova is already on every screen, calling it the future of the Exchange. The High Table is about to buy in, and they want one engineer's opinion before they do. Yours.",
+      "objective": "Prove whether the rally is real before the High Table buys in.",
+      "challenge": {
+        "data": [
+          "Price change, last hour: +40%",
+          "Total traded: 1,200,000 Noir",
+          "Traded only between wallets W-17, W-18 and W-19: 1,104,000 Noir",
+          "New buyers in the last hour: 3"
+        ],
+        "question": "What is the strongest evidence that the demand is fake?",
+        "options": {
+          "A": "The price rose 40% in one hour.",
+          "B": "92% of all trading is three wallets trading with each other.",
+          "C": "Only 3 new buyers joined.",
+          "D": "Kova is promoting it on every screen."
+        },
+        "keywords": {
+          "A": [
+            "40%",
+            "price rose",
+            "price rise"
+          ],
+          "B": [
+            "92",
+            "three wallets",
+            "3 wallets",
+            "w-17",
+            "w-18",
+            "w-19",
+            "wash",
+            "each other",
+            "same wallets"
+          ],
+          "C": [
+            "new buyers",
+            "3 buyers",
+            "three buyers"
+          ],
+          "D": [
+            "kova",
+            "promot",
+            "screens",
+            "hype"
+          ]
+        },
+        "answer": "B",
+        "partial": [
+          "C"
+        ],
+        "why": "Prices really do rally, so a fast rise proves nothing. But when 92% of the volume (1,104,000 of 1,200,000) comes from three wallets trading back and forth, nobody new is buying. That is wash trading: fake volume made to look like demand. Few new buyers supports the case but does not prove it alone.",
+        "tip": "Ask who is actually buying. Volume that circles between the same few accounts is not demand.",
+        "speed_seconds": 60
+      },
+      "panel": {
+        "concept": "Real demand means many different buyers. Fake demand means a few accounts trading with themselves to make a market look busy.",
+        "steps": [
+          "Work out what share of the volume comes from the same few accounts.",
+          "Check whether new buyers are arriving.",
+          "Pick the fact that would still look suspicious even if prices were calm."
+        ],
+        "example": "A restaurant shows 200 bookings tonight, but 180 were made by the owner's two phones. The full room is staged, whatever the reviews say."
+      },
+      "lesson": "Volume is only evidence of demand if it comes from many independent buyers. Concentrated, circular trading is a classic manipulation signature.",
+      "clue": "Wallet W-17 was opened from a Molsheim Lab terminal.",
+      "present": "the High Table (speaks as one); Kova only on screens, never in the room"
     },
     {
       "leg": 3,
       "code": "CIRCUIT 03 . APEX",
-      "location": "Leuchttiverß - Quantum Sub-Bass Conduit",
-      "faction": "Aether Neuro-Architects",
-      "briefing": "Your Liquid Glass Focus Vial shows micro-fractures from cognitive context-switching. To unlock encrypted Codex Memory Fragments, you must route your dopamine-endorphin transmission line cleanly across a 90-degree circuit junction.",
-      "objective": "Stabilize Synaptic Efficiency and extract a high-tier Codex insight through focused engineering discipline."
+      "location": "Molsheim Lab, cooling bay",
+      "faction": "Molsheim Lab",
+      "briefing": "The test car's cooling pump keeps cutting out at full power, and the test window closes at dawn. Someone moved its power cable since last week. You have three ways to run a new one. The Chief Horologist will let you lay exactly one.",
+      "objective": "Choose the cable route that keeps the cooling pump at full power.",
+      "challenge": {
+        "data": [
+          "Route A: 2 m, along the cool side of the chassis",
+          "Route B: 6 m, along the cool side of the chassis",
+          "Route C: 2 m, past the exhaust (around 90 °C)",
+          "Same copper cable on every route."
+        ],
+        "question": "Which route delivers the most power to the pump?",
+        "options": {
+          "A": "Route A",
+          "B": "Route B",
+          "C": "Route C",
+          "D": "No difference. It is the same cable."
+        },
+        "keywords": {
+          "A": [
+            "route a",
+            "short and cool",
+            "cool side, 2"
+          ],
+          "B": [
+            "route b",
+            "6 m",
+            "longest"
+          ],
+          "C": [
+            "route c",
+            "exhaust"
+          ],
+          "D": [
+            "no difference",
+            "same cable",
+            "doesn't matter",
+            "does not matter"
+          ]
+        },
+        "answer": "A",
+        "partial": [],
+        "why": "A cable's resistance grows with its length and with its temperature. Copper resists about 0.4% more for every degree it warms, so at 90 °C it loses roughly a quarter more than at room temperature. More resistance means more power turned into heat before it reaches the pump. Short and cool wins.",
+        "tip": "Shorter and cooler cables lose less power. Heat and length both cost you.",
+        "speed_seconds": 45
+      },
+      "panel": {
+        "concept": "Every cable wastes a little power as heat. Longer cables waste more, and hot cables waste more, because both raise resistance.",
+        "steps": [
+          "Compare lengths: three times the length means about three times the loss.",
+          "Compare temperatures: a hot cable resists more than a cool one.",
+          "Pick the route that is both short and cool."
+        ],
+        "example": "A garden hose: a longer hose gives a weaker spray at the far end. Resistance does the same thing to electric current."
+      },
+      "lesson": "Resistance rises with length and temperature. Route power short and cool, because the loss is paid as heat.",
+      "clue": "The old cable had been moved to run past the exhaust. Someone wanted the pump to fail slowly, where it would look like bad luck.",
+      "present": "the Chief Horologist"
     },
     {
       "leg": 4,
       "code": "CIRCUIT 04 . REDLINE",
-      "location": "Leuchttiverß - Orbital Mag-Lev Causeway",
-      "faction": "Concepto-Molsheim Horology Lab",
-      "briefing": "High-speed telemetry trial at 380 km/h on the mag-lev causeway. Inserting the Tourbillon Speed Key unlocks 445 km/h aerodynamics, but an unverified firmware patch threatens to desynchronize the front dual electric motors from the V16 crankshaft.",
-      "objective": "Balance raw velocity (Volts) with mechanical-neural control to clear the Redline gate cleanly."
+      "location": "Mag-lev test track",
+      "faction": "Molsheim Lab",
+      "briefing": "Test run at 380 km/h. Halfway through the countdown, a software update arrives from a sender you don't recognise. It promises 445 km/h. On the screen, the front electric motors are already answering late. The Chief Horologist is watching you, not the screen.",
+      "objective": "Decide how to run the test. You have 30 seconds for a speed bonus.",
+      "challenge": {
+        "data": [
+          "Validated top speed: 380 km/h",
+          "Update promises: 445 km/h (unsigned, untested)",
+          "Front motor delay behind the engine: 120 ms (safe limit: 50 ms)",
+          "At 445 km/h the car carries 37% more energy than at 380 km/h."
+        ],
+        "question": "What do you do?",
+        "options": {
+          "A": "Install the update and run at 445 km/h.",
+          "B": "Install the update but cap the run at 400 km/h.",
+          "C": "Skip the update. Hold the run until the motor delay is under 50 ms, then run at 380 km/h.",
+          "D": "Cancel the test for the rest of the season."
+        },
+        "keywords": {
+          "A": [
+            "445",
+            "full speed",
+            "go for it"
+          ],
+          "B": [
+            "400",
+            "cap"
+          ],
+          "C": [
+            "skip the update",
+            "no update",
+            "fix the delay",
+            "fix the lag",
+            "hold the run",
+            "380"
+          ],
+          "D": [
+            "cancel",
+            "abort",
+            "scrub"
+          ]
+        },
+        "answer": "C",
+        "partial": [
+          "D"
+        ],
+        "why": "Never change two things at once, and never run untested code at speed. The motor delay is already more than twice its limit. Speed makes every fault worse: energy grows with the square of speed, so 445 km/h carries 37% more than 380. Fix the known fault, run what is validated, then go faster. Cancelling is safe but gives up a test you could have run.",
+        "tip": "Fix the fault you can see before adding a change you cannot test.",
+        "speed_seconds": 30
+      },
+      "panel": {
+        "concept": "When something is already wrong, adding a new unknown makes it impossible to tell which one caused the next failure. Speed multiplies the damage, because energy grows with the square of speed.",
+        "steps": [
+          "Is anything already outside its safe limit?",
+          "Is the new change tested and from a trusted source?",
+          "Choose the option that fixes known problems first and changes one thing at a time."
+        ],
+        "example": "A pilot with a warning light does not also try a new autopilot mode on the same flight. Land, fix the light, then test the new mode."
+      },
+      "lesson": "Change one variable at a time, and validate before you go faster. Kinetic energy grows with speed squared: (445 / 380)^2 = 1.37.",
+      "clue": "The update was signed with a Lab key that was retired last year. Only someone who once worked at the Lab would still have it.",
+      "present": "the Chief Horologist"
     },
     {
       "leg": 5,
       "code": "CIRCUIT 05 . FINAL LAP",
-      "location": "Aetherfestung - Schwarzlicht Vault",
-      "faction": "Fortis Sovereign Syndicate",
-      "briefing": "The final audit before the season closes. The Fortis High Table reviews your entire causal ledger—Volts earned, Noir prestige, Synaptic stability, and Codex mastery—to determine whether you unlock Schwarzlicht clearance or stall in standard Luminaspires orbit.",
-      "objective": "Deliver your decisive closing maneuver proving total mastery of the VANTAGE protocol."
+      "location": "Fortis Tower, the High Table",
+      "faction": "Fortis Syndicate",
+      "briefing": "The season ends in the High Table's boardroom. Kova is already there, calm, holding the bad battery cell from your first night. The claim is simple: you planted it so you could be the one to find it. Five seats turn toward you. The Chief Horologist says nothing, which is its own kind of answer.",
+      "objective": "Name who sabotaged the car, and back it with evidence.",
+      "challenge": {
+        "data": [
+          "The cell was swapped between 02:00 and 03:00 on night one.",
+          "Door log, test bay 2:",
+          "  You: in 00:30, out 01:40",
+          "  Kova: in 02:10, out 02:45 (old Lab badge, never deactivated)",
+          "  Chief Horologist: in 03:20",
+          "  Cleaning drone: 02:00 to 02:05 (cannot lift a battery cell)"
+        ],
+        "question": "Who swapped the cell, and what proves it?",
+        "options": {
+          "A": "You. You were the first to find it, so the High Table may never trust you.",
+          "B": "Kova. The only person in the bay during the swap window.",
+          "C": "The Chief Horologist. Nobody has more access to the bay.",
+          "D": "The cleaning drone. It was in the bay at 02:00."
+        },
+        "keywords": {
+          "A": [
+            "it was me",
+            "i did",
+            "myself"
+          ],
+          "B": [
+            "kova"
+          ],
+          "C": [
+            "horologist",
+            "chief"
+          ],
+          "D": [
+            "drone",
+            "cleaning"
+          ]
+        },
+        "answer": "B",
+        "partial": [],
+        "why": "Between 02:00 and 03:00, only one person who could lift a cell was inside test bay 2: Kova, on an old Lab badge that was never switched off. The other clues show it was one plan from start to finish: the cell from an unordered batch, wallet W-17 opened from a Lab terminal, and the update signed with a retired Lab key.",
+        "tip": "Line up the time window against the door log. Rule people out before you accuse anyone.",
+        "speed_seconds": 60
+      },
+      "panel": {
+        "concept": "A timeline puzzle. The crime happened inside a fixed window, so anyone who was not there during that window is ruled out.",
+        "steps": [
+          "Write down the window: 02:00 to 03:00.",
+          "Cross out everyone whose time in the bay does not overlap it.",
+          "Cross out anyone who could not physically do it.",
+          "Whoever is left is your answer. Use the case file to show it was planned."
+        ],
+        "example": "A cake vanishes between 3 and 4 pm. One sibling was at school until 5, one was home from 2:30, and the dog cannot open the fridge. You know who to ask."
+      },
+      "lesson": "Evidence beats accusation. Fix the time window, eliminate who could not have done it, and let the record speak.",
+      "clue": "Kova's old Lab badge was never deactivated. The High Table closes the Architects' account by morning.",
+      "present": "the High Table, Kova and the Chief Horologist"
     }
   ],
   "anti_exploit_rules": [
-    "Players cannot conjure infinite currency, instantly hack the entire city, or bypass a Circuit objective without effort.",
-    "Actions that rely on empty bragging or omnipotent sci-fi clichés must be marked exploit_detected=true and penalized.",
-    "Tone must remain clinical, ultra-luxury, horological, and architectural (Apple x Bugatti), never gritty street-gangster cyberpunk."
+    "Players cannot conjure unlimited money or stats, take over the whole city, or skip a circuit without effort.",
+    "Claims of unlimited or instant power in a normal run must be marked exploit_detected=true and must not be rewarded. Only the developer God Mode may override an outcome.",
+    "Stay a grounded, expensive, quiet cyberpunk thriller. No gang-war street clichés."
+  ],
+  "style_rules": [
+    "Say what the player did and what happened because of it, in plain words.",
+    "Use only facts from the briefing and challenge. Invent no new technology, numbers or jargon.",
+    "No color adjectives, no glass, light or prism imagery, at most one metaphor.",
+    "Never use: precise, surgical, crystalline, spectral, quantum, neural, symphony, tapestry, resonance, glyph, substrate.",
+    "Keep dialogue short. Characters speak like people, not brochures."
   ]
 }
