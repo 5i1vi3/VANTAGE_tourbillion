@@ -142,3 +142,7 @@ For testing endings quickly. Any use marks the save, the review and the unlock s
 Fastest way to see both unlock screens: `godmode preview night`, then `godmode preview schwarzlicht`.
 
 To reach one through the normal ending: `godmode set noir 30`, `godmode set aura 70`, `godmode set synaptic 90`, `godmode set volts 70`, `godmode end`.
+
+### Font credits
+
+Unlock pages embed Unica One (Eduardo Rodriguez Tunni), Chivo Mono (Hector Gatti), Victor Mono (Rune Bjørnerås) and Spline Sans Mono (Eben Sorkin, Mirko Velimirovic); EB Garamond (Georg Duffner, Octavio Pardo) loads from Google Fonts. All SIL OFL 1.1. Details: `fonts/CREDITS.md`.
